@@ -31,7 +31,7 @@ class SymfonyPHPMailTransport extends AbstractTransport
 	private function prepareSubject(Email $oRawEmail): string
 	{
 		$oHeaders = $oRawEmail->getHeaders();
-		return $oHeaders->get('Subject')->getBodyAsString();
+		return $oHeaders->get('Subject') ? $oHeaders->get('Subject')->getBodyAsString() : '';
 	}
 
 	/**

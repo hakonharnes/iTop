@@ -19,4 +19,16 @@ class SymfonyPHPMailTransportTest extends ItopTestCase
 		$this->assertTrue(true); // if no error is thrown, the test passes
 
 	}
+
+	public function testPrepareSubjectMustReturnEmptyStringWhenSubjectHeaderIsMissing(): void
+	{
+		$oEmail = (new Email())
+			->from('sender@example.com')
+			->to('to@example.com')
+			->text('Body');
+
+		$oTransport = new SymfonyPHPMailTransport();
+
+		$this->assertSame('', $this->InvokeNonPublicMethod(SymfonyPHPMailTransport::class, 'prepareSubject', $oTransport, [$oEmail]));
+	}
 }
